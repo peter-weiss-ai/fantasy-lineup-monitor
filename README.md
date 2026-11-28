@@ -31,17 +31,18 @@ endorsed by Sleeper.
 
 ## My part
 
-Claude Code wrote most of the code under my direction and review. My part:
+I owned this project end to end: the spec, the design calls and the review. Claude Code wrote most of the code under
+my direction.
 
-- **Facts decide, projections advise.** I asked for a "do this" alert only when a move is certain, which became
-  the design principle above. Earlier versions also sent "worth a look" suggestions; I had those cut from the
-  alerts, so advice now appears only in the report.
-- **Quiet by default.** I turned down regular status emails, and wanted a broken setup to look different from a
-  quiet week: a missing or out-of-date games file is itself an alert.
-- **Caught: a claim that couldn't work.** Advice to drop a player who had already played that week; the platform
-  rejects that claim. Locks are now checked for the time the claim runs, not the time of the advice.
-- **Betting lines as one factor.** I ruled them out as the main reason for a call: implied team totals enter only
-  as a small, damped multiplier, and a player's own role and recent form lead.
+- **Set the alert policy:** a "do this" alert only when a move is certain (a starter on a bye, ruled out, or an empty
+  slot). I had the earlier "worth a look" alerts cut, so advice appears only in the report, with its numbers.
+- **Kept it quiet by design:** no routine status emails, but a broken setup must look different from a quiet week, so
+  a missing or out-of-date games file is itself an alert.
+- **Timed the checks to each game's lock,** not one weekly deadline, because players lock at different kickoffs.
+- **Caught a claim that couldn't work:** advice to drop a player who had already played that week, which the platform
+  rejects. Locks are now checked for when the claim runs, not when the advice is given.
+- **Capped betting lines at one factor:** implied team totals enter only as a small, damped multiplier; a player's own
+  role and recent form lead.
 
 The repository contains only synthetic example data.
 
