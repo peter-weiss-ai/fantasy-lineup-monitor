@@ -29,6 +29,22 @@ endorsed by Sleeper.
   SMTP), prints nothing when nothing is new, and writes data warnings to standard error. It never changes a
   lineup or places a claim.
 
+## My part
+
+Claude Code wrote most of the code under my direction and review. My part:
+
+- **Facts decide, projections advise.** I asked for a "do this" alert only when a move is certain, which became
+  the design principle above. Earlier versions also sent "worth a look" suggestions; I had those cut from the
+  alerts, so advice now appears only in the report.
+- **Quiet by default.** I turned down regular status emails, and wanted a broken setup to look different from a
+  quiet week: a missing or out-of-date games file is itself an alert.
+- **Caught: a claim that couldn't work.** Advice to drop a player who had already played that week; the platform
+  rejects that claim. Locks are now checked for the time the claim runs, not the time of the advice.
+- **Betting lines as one factor.** I ruled them out as the main reason for a call: implied team totals enter only
+  as a small, damped multiplier, and a player's own role and recent form lead.
+
+The repository contains only synthetic example data.
+
 ## Quick start
 
 No install step and no dependencies beyond Python 3.9 or later. From the repository root, run the report on the
@@ -219,11 +235,6 @@ flowchart LR
 - [docs/DECISIONS.md](docs/DECISIONS.md): six lessons in symptom, cause, fix and lesson form, each tied to a
   test.
 - [fixtures/league/](fixtures/league/): the synthetic league behind the demo, in Sleeper's response shapes.
-
-## How this was built
-
-I designed and specified this project and evaluated its results. Claude Code wrote most of the code under my
-direction and review. The repository contains only synthetic example data.
 
 ## License
 
