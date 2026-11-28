@@ -1,0 +1,32 @@
+{
+ "league_id": "100000001",
+ "name": "Synthetic Demo League",
+ "season": "2030",
+ "sport": "nfl",
+ "status": "in_season",
+ "season_type": "regular",
+ "total_rosters": 4,
+ "roster_positions": [
+  "QB",
+  "RB",
+  "RB",
+  "WR",
+  "WR",
+  "TE",
+  "FLEX",
+  "K",
+  "DEF",
+  "BN",
+  "BN",
+  "BN",
+  "BN",
+  "BN",
+  "BN"
+ ],
+ "settings": {
+  "waiver_budget": 100,
+  "reserve_slots": 1,
+  "waiver_type": 2,
+  "num_teams": 4
+ }
+}

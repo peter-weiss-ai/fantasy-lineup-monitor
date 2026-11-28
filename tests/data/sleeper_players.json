@@ -1,0 +1,10 @@
+{
+ "s01": {"player_id": "s01", "first_name": "Wren", "last_name": "Talbot", "full_name": "Wren Talbot", "position": "QB", "fantasy_positions": ["QB"], "team": "wil", "status": "Active", "injury_status": null, "depth_chart_order": 1, "years_exp": 4, "sport": "nfl"},
+ "s02": {"player_id": "s02", "first_name": "Odell", "last_name": "Fenn", "full_name": "Odell Fenn", "position": "RB", "fantasy_positions": ["RB"], "team": "FRN", "status": "Active", "injury_status": "Sus", "depth_chart_order": 1, "years_exp": 2, "sport": "nfl"},
+ "s03": {"player_id": "s03", "first_name": "Cass", "last_name": "Morrow", "full_name": "Cass Morrow", "position": "WR", "fantasy_positions": ["WR"], "team": null, "status": "Inactive", "injury_status": null, "depth_chart_order": null, "years_exp": 0, "sport": "nfl"},
+ "s04": {"player_id": "s04", "first_name": "Rory", "last_name": "Vance", "full_name": "Rory Vance", "position": "DB", "fantasy_positions": ["DB", "WR"], "team": "CST", "status": "Active", "injury_status": "Questionable", "depth_chart_order": 2, "years_exp": 6, "sport": "nfl"},
+ "s05": {"player_id": "s05", "first_name": "Jem", "last_name": "Hollins", "position": "TE", "fantasy_positions": ["TE"], "team": "SUM", "status": "Active", "injury_status": null, "depth_chart_order": "1", "years_exp": null, "sport": "nfl"},
+ "s06": {"player_id": "s06", "first_name": "Ari", "last_name": "Coyle", "full_name": "Ari Coyle", "position": "K", "fantasy_positions": ["K"], "team": "SUM", "status": "Injured Reserve", "injury_status": "IR", "depth_chart_order": 1, "years_exp": 9, "sport": "nfl"},
+ "FRN": {"player_id": "FRN", "first_name": "Fernhill", "last_name": "Gulls", "position": "DEF", "fantasy_positions": ["DEF"], "team": "FRN", "status": "Active", "injury_status": null, "sport": "nfl"},
+ "s07": null
+}

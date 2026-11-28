@@ -1,0 +1,4 @@
+[
+ {"user_id": "300000001", "username": "danakim", "display_name": "Dana Kim", "avatar": null, "metadata": {"team_name": "Tidewater Bank"}, "is_owner": true},
+ {"user_id": "300000002", "username": "luisortega", "display_name": "Luis Ortega", "avatar": null, "metadata": {}, "is_owner": false}
+]

@@ -1,0 +1,632 @@
+{
+ "p01": {
+  "player_id": "p01",
+  "first_name": "Corin",
+  "last_name": "Ashby",
+  "full_name": "Corin Ashby",
+  "position": "QB",
+  "fantasy_positions": [
+   "QB"
+  ],
+  "team": "LAK",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 6,
+  "sport": "nfl"
+ },
+ "p02": {
+  "player_id": "p02",
+  "first_name": "Tobin",
+  "last_name": "Vale",
+  "full_name": "Tobin Vale",
+  "position": "RB",
+  "fantasy_positions": [
+   "RB"
+  ],
+  "team": "WIL",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 4,
+  "sport": "nfl"
+ },
+ "p03": {
+  "player_id": "p03",
+  "first_name": "Marlo",
+  "last_name": "Quint",
+  "full_name": "Marlo Quint",
+  "position": "RB",
+  "fantasy_positions": [
+   "RB"
+  ],
+  "team": "GRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 5,
+  "sport": "nfl"
+ },
+ "p04": {
+  "player_id": "p04",
+  "first_name": "Jory",
+  "last_name": "Penhall",
+  "full_name": "Jory Penhall",
+  "position": "WR",
+  "fantasy_positions": [
+   "WR"
+  ],
+  "team": "CST",
+  "status": "Active",
+  "injury_status": "Questionable",
+  "depth_chart_order": 1,
+  "years_exp": 3,
+  "sport": "nfl"
+ },
+ "p05": {
+  "player_id": "p05",
+  "first_name": "Ellis",
+  "last_name": "Brandt",
+  "full_name": "Ellis Brandt",
+  "position": "WR",
+  "fantasy_positions": [
+   "WR"
+  ],
+  "team": "BAY",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 2,
+  "years_exp": 7,
+  "sport": "nfl"
+ },
+ "p06": {
+  "player_id": "p06",
+  "first_name": "Rafe",
+  "last_name": "Dunmore",
+  "full_name": "Rafe Dunmore",
+  "position": "TE",
+  "fantasy_positions": [
+   "TE"
+  ],
+  "team": "SUM",
+  "status": "Active",
+  "injury_status": "Out",
+  "depth_chart_order": 1,
+  "years_exp": 5,
+  "sport": "nfl"
+ },
+ "p07": {
+  "player_id": "p07",
+  "first_name": "Nils",
+  "last_name": "Hargrove",
+  "full_name": "Nils Hargrove",
+  "position": "RB",
+  "fantasy_positions": [
+   "RB"
+  ],
+  "team": "FRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 3,
+  "sport": "nfl"
+ },
+ "p08": {
+  "player_id": "p08",
+  "first_name": "Dax",
+  "last_name": "Merrow",
+  "full_name": "Dax Merrow",
+  "position": "RB",
+  "fantasy_positions": [
+   "RB"
+  ],
+  "team": "PRA",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 2,
+  "sport": "nfl"
+ },
+ "p09": {
+  "player_id": "p09",
+  "first_name": "Bram",
+  "last_name": "Ellery",
+  "full_name": "Bram Ellery",
+  "position": "RB",
+  "fantasy_positions": [
+   "RB"
+  ],
+  "team": "BAY",
+  "status": "Active",
+  "injury_status": "IR",
+  "depth_chart_order": 1,
+  "years_exp": 4,
+  "sport": "nfl"
+ },
+ "p10": {
+  "player_id": "p10",
+  "first_name": "Kip",
+  "last_name": "Larkin",
+  "full_name": "Kip Larkin",
+  "position": "WR",
+  "fantasy_positions": [
+   "WR"
+  ],
+  "team": "WIL",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 2,
+  "years_exp": 2,
+  "sport": "nfl"
+ },
+ "p11": {
+  "player_id": "p11",
+  "first_name": "Ty",
+  "last_name": "Bramwell",
+  "full_name": "Ty Bramwell",
+  "position": "WR",
+  "fantasy_positions": [
+   "WR"
+  ],
+  "team": "FRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 3,
+  "years_exp": 0,
+  "sport": "nfl"
+ },
+ "p12": {
+  "player_id": "p12",
+  "first_name": "Hollis",
+  "last_name": "Grey",
+  "full_name": "Hollis Grey",
+  "position": "TE",
+  "fantasy_positions": [
+   "TE"
+  ],
+  "team": "CST",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 4,
+  "sport": "nfl"
+ },
+ "p13": {
+  "player_id": "p13",
+  "first_name": "Ansel",
+  "last_name": "Ward",
+  "full_name": "Ansel Ward",
+  "position": "QB",
+  "fantasy_positions": [
+   "QB"
+  ],
+  "team": "FRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 9,
+  "sport": "nfl"
+ },
+ "p14": {
+  "player_id": "p14",
+  "first_name": "Remy",
+  "last_name": "Falk",
+  "full_name": "Remy Falk",
+  "position": "K",
+  "fantasy_positions": [
+   "K"
+  ],
+  "team": "IRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 8,
+  "sport": "nfl"
+ },
+ "p30": {
+  "player_id": "p30",
+  "first_name": "Lowell",
+  "last_name": "Pratt",
+  "full_name": "Lowell Pratt",
+  "position": "WR",
+  "fantasy_positions": [
+   "WR"
+  ],
+  "team": "FRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 3,
+  "years_exp": 1,
+  "sport": "nfl"
+ },
+ "p31": {
+  "player_id": "p31",
+  "first_name": "Gideon",
+  "last_name": "Rusk",
+  "full_name": "Gideon Rusk",
+  "position": "RB",
+  "fantasy_positions": [
+   "RB"
+  ],
+  "team": "RDW",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 2,
+  "years_exp": 6,
+  "sport": "nfl"
+ },
+ "p32": {
+  "player_id": "p32",
+  "first_name": "Emmett",
+  "last_name": "Sorrel",
+  "full_name": "Emmett Sorrel",
+  "position": "TE",
+  "fantasy_positions": [
+   "TE"
+  ],
+  "team": "WIL",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 3,
+  "sport": "nfl"
+ },
+ "p33": {
+  "player_id": "p33",
+  "first_name": "Arlo",
+  "last_name": "Finch",
+  "full_name": "Arlo Finch",
+  "position": "K",
+  "fantasy_positions": [
+   "K"
+  ],
+  "team": "WIL",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 2,
+  "sport": "nfl"
+ },
+ "p34": {
+  "player_id": "p34",
+  "first_name": "Cyrus",
+  "last_name": "Dale",
+  "full_name": "Cyrus Dale",
+  "position": "K",
+  "fantasy_positions": [
+   "K"
+  ],
+  "team": "FRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 5,
+  "sport": "nfl"
+ },
+ "p35": {
+  "player_id": "p35",
+  "first_name": "Milo",
+  "last_name": "Trent",
+  "full_name": "Milo Trent",
+  "position": "K",
+  "fantasy_positions": [
+   "K"
+  ],
+  "team": "CST",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 2,
+  "years_exp": 1,
+  "sport": "nfl"
+ },
+ "p36": {
+  "player_id": "p36",
+  "first_name": "Otto",
+  "last_name": "Brisk",
+  "full_name": "Otto Brisk",
+  "position": "K",
+  "fantasy_positions": [
+   "K"
+  ],
+  "team": "LAK",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 4,
+  "sport": "nfl"
+ },
+ "p37": {
+  "player_id": "p37",
+  "first_name": "Felix",
+  "last_name": "Moran",
+  "full_name": "Felix Moran",
+  "position": "WR",
+  "fantasy_positions": [
+   "WR"
+  ],
+  "team": "GRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 2,
+  "years_exp": 3,
+  "sport": "nfl"
+ },
+ "p38": {
+  "player_id": "p38",
+  "first_name": "Nash",
+  "last_name": "Corbett",
+  "full_name": "Nash Corbett",
+  "position": "RB",
+  "fantasy_positions": [
+   "RB"
+  ],
+  "team": "BAY",
+  "status": "Active",
+  "injury_status": "Doubtful",
+  "depth_chart_order": 2,
+  "years_exp": 4,
+  "sport": "nfl"
+ },
+ "p40": {
+  "player_id": "p40",
+  "first_name": "Quentin",
+  "last_name": "Hale",
+  "full_name": "Quentin Hale",
+  "position": "QB",
+  "fantasy_positions": [
+   "QB"
+  ],
+  "team": "WIL",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 7,
+  "sport": "nfl"
+ },
+ "p41": {
+  "player_id": "p41",
+  "first_name": "Ivo",
+  "last_name": "Marsh",
+  "full_name": "Ivo Marsh",
+  "position": "WR",
+  "fantasy_positions": [
+   "WR"
+  ],
+  "team": "RDW",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 5,
+  "sport": "nfl"
+ },
+ "p42": {
+  "player_id": "p42",
+  "first_name": "Soren",
+  "last_name": "Pike",
+  "full_name": "Soren Pike",
+  "position": "RB",
+  "fantasy_positions": [
+   "RB"
+  ],
+  "team": "CST",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 3,
+  "sport": "nfl"
+ },
+ "p43": {
+  "player_id": "p43",
+  "first_name": "Lars",
+  "last_name": "Whitcomb",
+  "full_name": "Lars Whitcomb",
+  "position": "TE",
+  "fantasy_positions": [
+   "TE"
+  ],
+  "team": "BAY",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 6,
+  "sport": "nfl"
+ },
+ "p44": {
+  "player_id": "p44",
+  "first_name": "Emil",
+  "last_name": "Crane",
+  "full_name": "Emil Crane",
+  "position": "WR",
+  "fantasy_positions": [
+   "WR"
+  ],
+  "team": "LAK",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 4,
+  "sport": "nfl"
+ },
+ "p45": {
+  "player_id": "p45",
+  "first_name": "Torin",
+  "last_name": "Bask",
+  "full_name": "Torin Bask",
+  "position": "K",
+  "fantasy_positions": [
+   "K"
+  ],
+  "team": "SUM",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 3,
+  "sport": "nfl"
+ },
+ "p46": {
+  "player_id": "p46",
+  "first_name": "Wade",
+  "last_name": "Ronan",
+  "full_name": "Wade Ronan",
+  "position": "RB",
+  "fantasy_positions": [
+   "RB"
+  ],
+  "team": "SUM",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": 1,
+  "years_exp": 2,
+  "sport": "nfl"
+ },
+ "WIL": {
+  "player_id": "WIL",
+  "first_name": "Willow",
+  "last_name": "Wolves",
+  "position": "DEF",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "team": "WIL",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": null,
+  "years_exp": null,
+  "sport": "nfl"
+ },
+ "FRN": {
+  "player_id": "FRN",
+  "first_name": "Fernhill",
+  "last_name": "Gulls",
+  "position": "DEF",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "team": "FRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": null,
+  "years_exp": null,
+  "sport": "nfl"
+ },
+ "RDW": {
+  "player_id": "RDW",
+  "first_name": "Redwood",
+  "last_name": "Rangers",
+  "position": "DEF",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "team": "RDW",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": null,
+  "years_exp": null,
+  "sport": "nfl"
+ },
+ "BAY": {
+  "player_id": "BAY",
+  "first_name": "Bayside",
+  "last_name": "Barracudas",
+  "position": "DEF",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "team": "BAY",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": null,
+  "years_exp": null,
+  "sport": "nfl"
+ },
+ "SUM": {
+  "player_id": "SUM",
+  "first_name": "Summit",
+  "last_name": "Owls",
+  "position": "DEF",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "team": "SUM",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": null,
+  "years_exp": null,
+  "sport": "nfl"
+ },
+ "CST": {
+  "player_id": "CST",
+  "first_name": "Coastal",
+  "last_name": "Comets",
+  "position": "DEF",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "team": "CST",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": null,
+  "years_exp": null,
+  "sport": "nfl"
+ },
+ "LAK": {
+  "player_id": "LAK",
+  "first_name": "Lakeshore",
+  "last_name": "Lynx",
+  "position": "DEF",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "team": "LAK",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": null,
+  "years_exp": null,
+  "sport": "nfl"
+ },
+ "PRA": {
+  "player_id": "PRA",
+  "first_name": "Prairie",
+  "last_name": "Pilots",
+  "position": "DEF",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "team": "PRA",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": null,
+  "years_exp": null,
+  "sport": "nfl"
+ },
+ "GRN": {
+  "player_id": "GRN",
+  "first_name": "Granite",
+  "last_name": "Grizzlies",
+  "position": "DEF",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "team": "GRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": null,
+  "years_exp": null,
+  "sport": "nfl"
+ },
+ "IRN": {
+  "player_id": "IRN",
+  "first_name": "Ironwood",
+  "last_name": "Foxes",
+  "position": "DEF",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "team": "IRN",
+  "status": "Active",
+  "injury_status": null,
+  "depth_chart_order": null,
+  "years_exp": null,
+  "sport": "nfl"
+ }
+}

@@ -1,0 +1,473 @@
+{
+ "p01": [
+  {
+   "week": 8,
+   "points": 17.2,
+   "snap_share": 100,
+   "touches": 4
+  },
+  {
+   "week": 9,
+   "points": 19.8,
+   "snap_share": 100,
+   "touches": 5
+  },
+  {
+   "week": 10,
+   "points": 15.4,
+   "snap_share": 100,
+   "touches": 3
+  },
+  {
+   "week": 11,
+   "points": 21.0,
+   "snap_share": 100,
+   "touches": 6
+  }
+ ],
+ "p02": [
+  {
+   "week": 8,
+   "points": 14.1,
+   "snap_share": 68,
+   "touches": 18
+  },
+  {
+   "week": 9,
+   "points": 16.3,
+   "snap_share": 70,
+   "touches": 20
+  },
+  {
+   "week": 10,
+   "points": 15.0,
+   "snap_share": 72,
+   "touches": 19
+  },
+  {
+   "week": 11,
+   "points": 17.8,
+   "snap_share": 69,
+   "touches": 21
+  }
+ ],
+ "p03": [
+  {
+   "week": 8,
+   "points": 12.8,
+   "snap_share": 61,
+   "touches": 15
+  },
+  {
+   "week": 9,
+   "points": 14.5,
+   "snap_share": 64,
+   "touches": 16
+  },
+  {
+   "week": 10,
+   "points": 13.9,
+   "snap_share": 66,
+   "touches": 17
+  },
+  {
+   "week": 11,
+   "points": 15.1,
+   "snap_share": 63,
+   "touches": 15
+  }
+ ],
+ "p04": [
+  {
+   "week": 8,
+   "points": 15.2,
+   "snap_share": 88,
+   "touches": 8
+  },
+  {
+   "week": 9,
+   "points": 12.1,
+   "snap_share": 90,
+   "touches": 9
+  },
+  {
+   "week": 10,
+   "points": 18.4,
+   "snap_share": 85,
+   "touches": 7
+  },
+  {
+   "week": 11,
+   "points": 13.0,
+   "snap_share": 87,
+   "touches": 9
+  }
+ ],
+ "p05": [
+  {
+   "week": 8,
+   "points": 14.0,
+   "snap_share": 82,
+   "touches": 9
+  },
+  {
+   "week": 9,
+   "points": 12.0,
+   "snap_share": 80,
+   "touches": 8
+  },
+  {
+   "week": 10,
+   "points": 6.0,
+   "snap_share": 61,
+   "touches": 5
+  },
+  {
+   "week": 11,
+   "points": 3.5,
+   "snap_share": 48,
+   "touches": 3
+  }
+ ],
+ "p06": [
+  {
+   "week": 8,
+   "points": 9.1,
+   "snap_share": 75,
+   "touches": 6
+  },
+  {
+   "week": 9,
+   "points": 7.4,
+   "snap_share": 77,
+   "touches": 5
+  },
+  {
+   "week": 10,
+   "points": 8.8,
+   "snap_share": 74,
+   "touches": 6
+  },
+  {
+   "week": 11,
+   "points": 0.0,
+   "snap_share": 0,
+   "touches": 0,
+   "played": false
+  }
+ ],
+ "p07": [
+  {
+   "week": 8,
+   "points": 8.1,
+   "snap_share": 41,
+   "touches": 9
+  },
+  {
+   "week": 9,
+   "points": 10.4,
+   "snap_share": 44,
+   "touches": 11
+  },
+  {
+   "week": 10,
+   "points": 7.6,
+   "snap_share": 39,
+   "touches": 8
+  },
+  {
+   "week": 11,
+   "points": 9.9,
+   "snap_share": 42,
+   "touches": 10
+  }
+ ],
+ "p08": [
+  {
+   "week": 8,
+   "points": 10.2,
+   "snap_share": 50,
+   "touches": 12
+  },
+  {
+   "week": 9,
+   "points": 11.5,
+   "snap_share": 55,
+   "touches": 13
+  },
+  {
+   "week": 10,
+   "points": 9.8,
+   "snap_share": 52,
+   "touches": 12
+  },
+  {
+   "week": 11,
+   "points": 12.6,
+   "snap_share": 58,
+   "touches": 14
+  }
+ ],
+ "p10": [
+  {
+   "week": 8,
+   "points": 4.1,
+   "snap_share": 34,
+   "touches": 3
+  },
+  {
+   "week": 9,
+   "points": 9.8,
+   "snap_share": 58,
+   "touches": 6
+  },
+  {
+   "week": 10,
+   "points": 14.6,
+   "snap_share": 71,
+   "touches": 8
+  },
+  {
+   "week": 11,
+   "points": 17.2,
+   "snap_share": 76,
+   "touches": 9
+  }
+ ],
+ "p11": [
+  {
+   "week": 8,
+   "points": 2.5,
+   "snap_share": 20,
+   "touches": 2
+  },
+  {
+   "week": 9,
+   "points": 3.1,
+   "snap_share": 28,
+   "touches": 3
+  },
+  {
+   "week": 10,
+   "points": 12.4,
+   "snap_share": 55,
+   "touches": 7
+  },
+  {
+   "week": 11,
+   "points": 16.9,
+   "snap_share": 70,
+   "touches": 8
+  }
+ ],
+ "p12": [
+  {
+   "week": 8,
+   "points": 6.2,
+   "snap_share": 60,
+   "touches": 4
+  },
+  {
+   "week": 9,
+   "points": 7.5,
+   "snap_share": 62,
+   "touches": 5
+  },
+  {
+   "week": 10,
+   "points": 5.1,
+   "snap_share": 58,
+   "touches": 3
+  },
+  {
+   "week": 11,
+   "points": 7.8,
+   "snap_share": 61,
+   "touches": 5
+  }
+ ],
+ "p13": [
+  {
+   "week": 8,
+   "points": 14.0,
+   "snap_share": 100,
+   "touches": 3
+  },
+  {
+   "week": 9,
+   "points": 16.2,
+   "snap_share": 100,
+   "touches": 4
+  },
+  {
+   "week": 10,
+   "points": 13.1,
+   "snap_share": 100,
+   "touches": 3
+  },
+  {
+   "week": 11,
+   "points": 15.9,
+   "snap_share": 100,
+   "touches": 2
+  }
+ ],
+ "p14": [
+  {
+   "week": 8,
+   "points": 8.0
+  },
+  {
+   "week": 9,
+   "points": 7.0
+  },
+  {
+   "week": 10,
+   "points": 10.0
+  },
+  {
+   "week": 11,
+   "points": 9.0
+  }
+ ],
+ "RDW": [
+  {
+   "week": 8,
+   "points": 6.0
+  },
+  {
+   "week": 9,
+   "points": 9.0
+  },
+  {
+   "week": 10,
+   "points": 4.0
+  },
+  {
+   "week": 11,
+   "points": 8.0
+  }
+ ],
+ "p30": [
+  {
+   "week": 8,
+   "points": 3.0,
+   "snap_share": 30,
+   "touches": 2
+  },
+  {
+   "week": 9,
+   "points": 6.5,
+   "snap_share": 45,
+   "touches": 4
+  },
+  {
+   "week": 10,
+   "points": 12.2,
+   "snap_share": 64,
+   "touches": 7
+  },
+  {
+   "week": 11,
+   "points": 14.8,
+   "snap_share": 72,
+   "touches": 8
+  }
+ ],
+ "p31": [
+  {
+   "week": 8,
+   "points": 11.5,
+   "snap_share": 45,
+   "touches": 10
+  },
+  {
+   "week": 9,
+   "points": 12.8,
+   "snap_share": 47,
+   "touches": 11
+  },
+  {
+   "week": 10,
+   "points": 10.9,
+   "snap_share": 44,
+   "touches": 10
+  },
+  {
+   "week": 11,
+   "points": 13.2,
+   "snap_share": 46,
+   "touches": 12
+  }
+ ],
+ "p32": [
+  {
+   "week": 8,
+   "points": 6.0,
+   "snap_share": 55,
+   "touches": 4
+  },
+  {
+   "week": 9,
+   "points": 8.4,
+   "snap_share": 63,
+   "touches": 5
+  },
+  {
+   "week": 10,
+   "points": 9.1,
+   "snap_share": 66,
+   "touches": 6
+  },
+  {
+   "week": 11,
+   "points": 10.5,
+   "snap_share": 70,
+   "touches": 7
+  }
+ ],
+ "p33": [
+  {
+   "week": 8,
+   "points": 9.0
+  },
+  {
+   "week": 9,
+   "points": 8.0
+  },
+  {
+   "week": 10,
+   "points": 11.0
+  },
+  {
+   "week": 11,
+   "points": 7.0
+  }
+ ],
+ "p38": [
+  {
+   "week": 8,
+   "points": 12.0,
+   "snap_share": 60,
+   "touches": 14
+  },
+  {
+   "week": 9,
+   "points": 13.0,
+   "snap_share": 62,
+   "touches": 15
+  },
+  {
+   "week": 10,
+   "points": 11.0,
+   "snap_share": 63,
+   "touches": 16
+  },
+  {
+   "week": 11,
+   "points": 14.0,
+   "snap_share": 61,
+   "touches": 14
+  }
+ ]
+}

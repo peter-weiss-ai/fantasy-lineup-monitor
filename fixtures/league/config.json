@@ -1,0 +1,19 @@
+{
+ "owner": "Avery Chen",
+ "timezone": "UTC",
+ "waiver_days": [
+  "Mon",
+  "Tue",
+  "Wed",
+  "Thu",
+  "Fri",
+  "Sat",
+  "Sun"
+ ],
+ "waiver_time": "12:00",
+ "projections": "projections.json",
+ "games": "games.json",
+ "usage": "usage.json",
+ "clock": "2030-11-16T15:00:00+00:00",
+ "state_file": "~/.lineup-monitor/demo-state.json"
+}

@@ -1,0 +1,15 @@
+{
+ "total_rosters": 2,
+ "status": "in_season",
+ "sport": "nfl",
+ "season_type": "regular",
+ "season": "2030",
+ "name": "Documented Shape League",
+ "league_id": "200000002",
+ "draft_id": "200000003",
+ "previous_league_id": null,
+ "avatar": null,
+ "settings": {"waiver_budget": 200, "reserve_slots": 2, "taxi_slots": 1, "num_teams": 2, "waiver_type": 2},
+ "scoring_settings": {"rec": 1.0, "pass_td": 4.0},
+ "roster_positions": ["QB", "RB", "WR", "TE", "FLEX", "SUPER_FLEX", "K", "DEF", "BN", "BN", "BN", "IR", "TAXI"]
+}

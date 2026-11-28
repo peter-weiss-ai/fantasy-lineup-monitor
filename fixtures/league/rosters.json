@@ -1,0 +1,140 @@
+[
+ {
+  "roster_id": 1,
+  "owner_id": "u1",
+  "league_id": "100000001",
+  "players": [
+   "p01",
+   "p02",
+   "p03",
+   "p04",
+   "p05",
+   "p06",
+   "p07",
+   "p08",
+   "p09",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "RDW"
+  ],
+  "starters": [
+   "p01",
+   "p02",
+   "p03",
+   "p04",
+   "p05",
+   "p06",
+   "0",
+   "p14",
+   "RDW"
+  ],
+  "reserve": [
+   "p09"
+  ],
+  "taxi": null,
+  "settings": {
+   "wins": 6,
+   "losses": 5,
+   "ties": 0,
+   "waiver_position": 2,
+   "waiver_budget_used": 37,
+   "total_moves": 9
+  }
+ },
+ {
+  "roster_id": 2,
+  "owner_id": "u2",
+  "league_id": "100000001",
+  "players": [
+   "p34",
+   "p40",
+   "p41",
+   "p42"
+  ],
+  "starters": [
+   "p40",
+   "p42",
+   "0",
+   "p41",
+   "0",
+   "0",
+   "0",
+   "p34",
+   "0"
+  ],
+  "reserve": null,
+  "taxi": null,
+  "settings": {
+   "wins": 7,
+   "losses": 4,
+   "ties": 0,
+   "waiver_position": 3,
+   "waiver_budget_used": 20,
+   "total_moves": 5
+  }
+ },
+ {
+  "roster_id": 3,
+  "owner_id": "u3",
+  "league_id": "100000001",
+  "players": [
+   "p43",
+   "p44",
+   "p45"
+  ],
+  "starters": [
+   "0",
+   "0",
+   "0",
+   "p44",
+   "0",
+   "p43",
+   "0",
+   "p45",
+   "0"
+  ],
+  "reserve": [],
+  "taxi": null,
+  "settings": {
+   "wins": 5,
+   "losses": 6,
+   "ties": 0,
+   "waiver_position": 1,
+   "waiver_budget_used": 52,
+   "total_moves": 11
+  }
+ },
+ {
+  "roster_id": 4,
+  "owner_id": "u4",
+  "league_id": "100000001",
+  "players": [
+   "p46",
+   "FRN"
+  ],
+  "starters": [
+   "0",
+   "p46",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "FRN"
+  ],
+  "reserve": [],
+  "taxi": null,
+  "settings": {
+   "wins": 4,
+   "losses": 7,
+   "ties": 0,
+   "waiver_position": 4,
+   "waiver_budget_used": 8,
+   "total_moves": 3
+  }
+ }
+]

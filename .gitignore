@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Your own league settings and weekly inputs stay local. Name personal configs
+# config.json, config-<anything>.json or <anything>.local.json.
+/config*.json
+!/config.example.json
+*.local.json
+/inputs/
+
+# Files that might hold the SMTP environment variables
+.env
+.env.*
+
+# Runtime state, caches and logs (the defaults live under your home folder,
+# these cover a state_file or cache_dir pointed inside the repo)
+.lineup-monitor/
+.cache/
+*.log
+.tmp-*.json
+
+# Editors and OS
+.DS_Store
+._*
+.idea/
+.vscode/

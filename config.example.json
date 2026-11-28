@@ -1,0 +1,17 @@
+{
+ "league_id": "YOUR_LEAGUE_ID",
+ "owner": "your Sleeper display name or user id",
+ "timezone": "UTC",
+ "waiver_days": ["Tue"],
+ "waiver_time": "12:00",
+ "lock_lead_minutes": 90,
+ "min_gain": 2.5,
+ "upgrade_edge": 3.0,
+ "team_aliases": {"JAC": "JAX"},
+ "projections": "inputs/projections.json",
+ "games": "inputs/games.json",
+ "usage": "inputs/usage.json",
+ "cache_dir": "~/.cache/lineup-monitor",
+ "state_file": "~/.lineup-monitor/state.json",
+ "notify": "stdout"
+}

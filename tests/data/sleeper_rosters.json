@@ -1,0 +1,31 @@
+[
+ {
+  "roster_id": 1,
+  "owner_id": "300000001",
+  "league_id": "200000002",
+  "players": ["s01", "s02", "s03", "s04", "s05", "FRN"],
+  "starters": ["s01", "s02", "0", "s04", "s05", "0", "0", "FRN"],
+  "reserve": null,
+  "taxi": ["s03"],
+  "settings": {"wins": 3, "losses": 3, "ties": 0, "waiver_position": 1, "waiver_budget_used": 45, "total_moves": 4, "fpts": 640}
+ },
+ {
+  "roster_id": 2,
+  "owner_id": "300000002",
+  "league_id": "200000002",
+  "players": ["s06"],
+  "starters": ["s06"],
+  "reserve": ["s06"],
+  "taxi": [],
+  "settings": {"wins": 3, "losses": 3, "ties": 0, "waiver_position": 2, "total_moves": 0}
+ },
+ {
+  "roster_id": 3,
+  "owner_id": null,
+  "league_id": "200000002",
+  "players": null,
+  "starters": null,
+  "reserve": null,
+  "settings": {}
+ }
+]
