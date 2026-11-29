@@ -4,6 +4,10 @@ A certainty-first lineup advisor for Sleeper fantasy football leagues: it says "
 
 [![tests](https://github.com/peter-weiss-ai/fantasy-lineup-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/peter-weiss-ai/fantasy-lineup-monitor/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.9 to 3.13](https://img.shields.io/badge/python-3.9%20to%203.13-blue.svg)
 
+![Report on the synthetic league, excerpt: four DO THIS moves forced by facts, a WORTH A LOOK game-time decision, and the lineup after the moves](docs/images/report.svg)
+
+**[A one-minute walkthrough →](docs/DEMO.md)**
+
 **Design principle.** A "do this" line can only come from a fact: a starter on bye, officially ruled out or not
 on a team, an empty slot, or a missing games file. Projections choose the replacement but never decide whether a
 move is needed. Everything else (game-time decisions, projection edges, waiver targets) is labeled advice and
@@ -165,7 +169,7 @@ flowchart LR
 
 ## How I know it works
 
-- 153 `unittest` tests: `python3 -m unittest discover -s tests -v`. They pass on Python 3.9 and 3.13
+- 154 `unittest` tests: `python3 -m unittest discover -s tests -v`. They pass on Python 3.9 and 3.13
   locally, and the CI workflow runs them on 3.10 and 3.13. No test touches the network. The workflow itself
   runs with a read-only token and keeps no credentials after checkout; `tests/test_workflows.py` checks both.
 - One test per invariant: exactly one lineup entry per slot with `None` for an unfillable slot; a bye or ruled-out
@@ -188,6 +192,8 @@ flowchart LR
   out), the optimizer's slots filled and total points match brute-force enumeration in every case. Reproduce
   with `python3 -m unittest discover -s tests -p test_lineup.py -v` (the test is
   `test_matches_brute_force_on_random_rosters`).
+- The demo images in `docs/images/` are drawn from the real output on the synthetic league, and a test runs
+  `python3 docs/make_demo_images.py --check` so they stay current.
 - What is not covered: the tests read files in Sleeper's response shapes, not a live league, and SMTP is tested
   against a mock client, not a server.
 

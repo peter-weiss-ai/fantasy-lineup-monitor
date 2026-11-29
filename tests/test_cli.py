@@ -4,11 +4,13 @@ import io
 import json
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
 
-from helpers import FIXTURE
+from helpers import FIXTURE, ROOT
 
 from lineup_monitor import __main__ as cli
 from lineup_monitor.config import ConfigError
@@ -59,6 +61,11 @@ class ReportCommandTest(unittest.TestCase):
             cli.main(["--help"])
         self.assertEqual(caught.exception.code, 0)
         self.assertIn("never changes a lineup", out.getvalue())
+
+    def test_demo_images_are_up_to_date(self):
+        proc = subprocess.run([sys.executable, "docs/make_demo_images.py", "--check"], cwd=ROOT,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+        self.assertEqual(proc.returncode, 0, proc.stdout.decode() + proc.stderr.decode())
 
 
 class CheckCommandTest(unittest.TestCase):
