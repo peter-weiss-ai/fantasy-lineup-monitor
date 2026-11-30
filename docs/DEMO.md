@@ -1,8 +1,9 @@
 # Demo
 
-A one-minute tour on the synthetic league in `fixtures/league/`: every player, team and manager is invented, and the
-clock is pinned to a Saturday. The cards are drawn from the monitor's real output by
-[make_demo_images.py](make_demo_images.py), and a test checks they are current.
+A lineup report, then the alert that goes out once and stays quiet on the next runs. It all runs on the synthetic
+league in `fixtures/league/`, where every player, team and manager is invented and the clock is pinned to a Saturday.
+Each card is the monitor's real output, drawn by [make_demo_images.py](make_demo_images.py), and a test fails if one
+falls out of date.
 
 ## 1. The report
 
@@ -35,4 +36,5 @@ python3 -m lineup_monitor check --fixture fixtures/league --state .lineup-monito
 python3 -m lineup_monitor check --fixture fixtures/league --state .lineup-monitor/demo-state.json -v
 ```
 
-Python 3.9 or later, nothing to install, no network. Delete `.lineup-monitor/demo-state.json` to see the alert again.
+Works on Python 3.9 or later with nothing to install and no network access. Delete `.lineup-monitor/demo-state.json`
+to see the alert again.

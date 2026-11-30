@@ -6,7 +6,7 @@ A certainty-first lineup advisor for Sleeper fantasy football leagues: it says "
 
 ![Report on the synthetic league, excerpt: four DO THIS moves forced by facts, a WORTH A LOOK game-time decision, and the lineup after the moves](docs/images/report.svg)
 
-**[A one-minute walkthrough →](docs/DEMO.md)**
+**[See a lineup report and its alerts →](docs/DEMO.md)**
 
 **Design principle.** A "do this" line can only come from a fact: a starter on bye, officially ruled out or not
 on a team, an empty slot, or a missing games file. Projections choose the replacement but never decide whether a
