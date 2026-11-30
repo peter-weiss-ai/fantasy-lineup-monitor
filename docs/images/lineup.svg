@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="736" viewBox="0 0 920 736" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Week 12 lineup card from the report on the synthetic league. Moves the facts force: RB Nils Hargrove in for Marlo Quint (bye); TE Hollis Grey in for Rafe Dunmore (out); FLEX Kip Larkin into the empty slot; K Arlo Finch in for Remy Falk (bye). Worth a look, as advice: Jory Penhall is Questionable, about 75% to play. Fallback: Ty Bramwell (12.7). Decide by Sun 17 Nov 18:00 UTC. Consider Ty Bramwell over Ellis Brandt: 12.7 vs 9.3 expected.">
+<rect width="100%" height="100%" rx="16" fill="#0d1117"/>
+<text x="40" y="48" fill="#e6edf3" font-size="20" font-weight="700">Week 12 lineup</text>
+<text x="40" y="72" fill="#8b949e" font-size="14">4 moves the facts force; advice kept separate</text>
+<text x="880" y="46" fill="#8b949e" font-size="13" text-anchor="end">lineup-monitor report, synthetic league</text>
+<text x="880" y="70" fill="#6e7681" font-size="13" text-anchor="end">Sat 16 Nov 15:00 UTC</text>
+<text x="876" y="102" fill="#6e7681" font-size="12" text-anchor="end">expected</text>
+<rect x="40" y="123" width="52" height="22" rx="11" fill="#ff7b72" fill-opacity="0.16"/>
+<text x="66.0" y="138" fill="#ff7b72" font-size="12" font-weight="700" text-anchor="middle">QB</text>
+<text x="112" y="139" fill="#e6edf3" font-size="15" font-weight="600">Corin Ashby<tspan dx="8" fill="#8b949e" font-size="12" font-weight="400">QB · LAK</tspan></text>
+<rect x="369" y="124" width="59" height="20" rx="10" fill="#8b949e" fill-opacity="0.16"/>
+<text x="398.5" y="138" fill="#8b949e" font-size="12" font-weight="700" text-anchor="middle">locked</text>
+<text x="876" y="139" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">16.9</text>
+<line x1="32" y1="156" x2="888" y2="156" stroke="#21262d"/>
+<rect x="40" y="167" width="52" height="22" rx="11" fill="#56d364" fill-opacity="0.16"/>
+<text x="66.0" y="182" fill="#56d364" font-size="12" font-weight="700" text-anchor="middle">RB</text>
+<text x="112" y="183" fill="#e6edf3" font-size="15" font-weight="600">Tobin Vale<tspan dx="8" fill="#8b949e" font-size="12" font-weight="400">RB · WIL</tspan></text>
+<text x="876" y="183" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">16.5</text>
+<rect x="24" y="203" width="872" height="62" rx="10" fill="#161b22"/>
+<rect x="40" y="223" width="52" height="22" rx="11" fill="#56d364" fill-opacity="0.16"/>
+<text x="66.0" y="238" fill="#56d364" font-size="12" font-weight="700" text-anchor="middle">RB</text>
+<text x="112" y="228" fill="#6e7681" font-size="15" font-weight="600"><tspan text-decoration="line-through">Marlo Quint</tspan><tspan dx="8" fill="#6e7681" font-size="12" font-weight="400">RB · GRN</tspan></text>
+<rect x="369" y="213" width="36" height="20" rx="10" fill="#ff7b72" fill-opacity="0.16"/>
+<text x="387.0" y="227" fill="#ff7b72" font-size="12" font-weight="700" text-anchor="middle">BYE</text>
+<path d="M116 234V247H125" fill="none" stroke="#3fb950" stroke-width="1.6" stroke-linecap="round"/><path d="M125 243L130 247L125 251Z" fill="#3fb950"/>
+<text x="134" y="252" fill="#3fb950" font-size="12" font-weight="700">in</text>
+<text x="166" y="252" fill="#e6edf3" font-size="15" font-weight="600">Nils Hargrove<tspan dx="8" fill="#8b949e" font-size="12" font-weight="400">RB · FRN</tspan></text>
+<text x="876" y="252" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">9.2</text>
+<rect x="40" y="279" width="52" height="22" rx="11" fill="#79c0ff" fill-opacity="0.16"/>
+<text x="66.0" y="294" fill="#79c0ff" font-size="12" font-weight="700" text-anchor="middle">WR</text>
+<text x="112" y="295" fill="#e6edf3" font-size="15" font-weight="600">Jory Penhall<tspan dx="8" fill="#8b949e" font-size="12" font-weight="400">WR · CST</tspan></text>
+<rect x="369" y="280" width="21" height="20" rx="10" fill="#d29922" fill-opacity="0.16"/>
+<text x="379.5" y="294" fill="#d29922" font-size="12" font-weight="700" text-anchor="middle">Q</text>
+<text x="876" y="295" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">11.3</text>
+<line x1="32" y1="312" x2="888" y2="312" stroke="#21262d"/>
+<rect x="40" y="323" width="52" height="22" rx="11" fill="#79c0ff" fill-opacity="0.16"/>
+<text x="66.0" y="338" fill="#79c0ff" font-size="12" font-weight="700" text-anchor="middle">WR</text>
+<text x="112" y="339" fill="#e6edf3" font-size="15" font-weight="600">Ellis Brandt<tspan dx="8" fill="#8b949e" font-size="12" font-weight="400">WR · BAY</tspan></text>
+<text x="876" y="339" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">9.3</text>
+<rect x="24" y="359" width="872" height="62" rx="10" fill="#161b22"/>
+<rect x="40" y="379" width="52" height="22" rx="11" fill="#ffa657" fill-opacity="0.16"/>
+<text x="66.0" y="394" fill="#ffa657" font-size="12" font-weight="700" text-anchor="middle">TE</text>
+<text x="112" y="384" fill="#6e7681" font-size="15" font-weight="600"><tspan text-decoration="line-through">Rafe Dunmore</tspan><tspan dx="8" fill="#6e7681" font-size="12" font-weight="400">TE · SUM</tspan></text>
+<rect x="369" y="369" width="36" height="20" rx="10" fill="#ff7b72" fill-opacity="0.16"/>
+<text x="387.0" y="383" fill="#ff7b72" font-size="12" font-weight="700" text-anchor="middle">OUT</text>
+<path d="M116 390V403H125" fill="none" stroke="#3fb950" stroke-width="1.6" stroke-linecap="round"/><path d="M125 399L130 403L125 407Z" fill="#3fb950"/>
+<text x="134" y="408" fill="#3fb950" font-size="12" font-weight="700">in</text>
+<text x="166" y="408" fill="#e6edf3" font-size="15" font-weight="600">Hollis Grey<tspan dx="8" fill="#8b949e" font-size="12" font-weight="400">TE · CST</tspan></text>
+<text x="876" y="408" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">7.3</text>
+<rect x="24" y="427" width="872" height="62" rx="10" fill="#161b22"/>
+<rect x="40" y="447" width="52" height="22" rx="11" fill="#8b949e" fill-opacity="0.16"/>
+<text x="66.0" y="462" fill="#8b949e" font-size="12" font-weight="700" text-anchor="middle">FLEX</text>
+<text x="112" y="452" fill="#6e7681" font-size="15" font-style="italic">empty slot</text>
+<rect x="369" y="437" width="51" height="20" rx="10" fill="#8b949e" fill-opacity="0.16"/>
+<text x="394.5" y="451" fill="#8b949e" font-size="12" font-weight="700" text-anchor="middle">EMPTY</text>
+<path d="M116 458V471H125" fill="none" stroke="#3fb950" stroke-width="1.6" stroke-linecap="round"/><path d="M125 467L130 471L125 475Z" fill="#3fb950"/>
+<text x="134" y="476" fill="#3fb950" font-size="12" font-weight="700">in</text>
+<text x="166" y="476" fill="#e6edf3" font-size="15" font-weight="600">Kip Larkin<tspan dx="8" fill="#8b949e" font-size="12" font-weight="400">WR · WIL</tspan></text>
+<text x="876" y="476" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">14.7</text>
+<rect x="24" y="495" width="872" height="62" rx="10" fill="#161b22"/>
+<rect x="40" y="515" width="52" height="22" rx="11" fill="#d2a8ff" fill-opacity="0.16"/>
+<text x="66.0" y="530" fill="#d2a8ff" font-size="12" font-weight="700" text-anchor="middle">K</text>
+<text x="112" y="520" fill="#6e7681" font-size="15" font-weight="600"><tspan text-decoration="line-through">Remy Falk</tspan><tspan dx="8" fill="#6e7681" font-size="12" font-weight="400">K · IRN</tspan></text>
+<rect x="369" y="505" width="36" height="20" rx="10" fill="#ff7b72" fill-opacity="0.16"/>
+<text x="387.0" y="519" fill="#ff7b72" font-size="12" font-weight="700" text-anchor="middle">BYE</text>
+<path d="M116 526V539H125" fill="none" stroke="#3fb950" stroke-width="1.6" stroke-linecap="round"/><path d="M125 535L130 539L125 543Z" fill="#3fb950"/>
+<text x="134" y="544" fill="#3fb950" font-size="12" font-weight="700">add</text>
+<text x="166" y="544" fill="#e6edf3" font-size="15" font-weight="600">Arlo Finch<tspan dx="8" fill="#8b949e" font-size="12" font-weight="400">K · WIL</tspan></text>
+<rect x="369" y="529" width="126" height="20" rx="10" fill="#d29922" fill-opacity="0.16"/>
+<text x="432.0" y="543" fill="#d29922" font-size="12" font-weight="700" text-anchor="middle">after the claim</text>
+<text x="876" y="544" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">9.0</text>
+<rect x="40" y="571" width="52" height="22" rx="11" fill="#e3b341" fill-opacity="0.16"/>
+<text x="66.0" y="586" fill="#e3b341" font-size="12" font-weight="700" text-anchor="middle">DEF</text>
+<text x="112" y="587" fill="#e6edf3" font-size="15" font-weight="600">Redwood Rangers<tspan dx="8" fill="#8b949e" font-size="12" font-weight="400">DEF · RDW</tspan></text>
+<text x="876" y="587" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="end">7.2</text>
+<rect x="24.5" y="620.5" width="871" height="92" rx="10" fill="none" stroke="#30363d" stroke-dasharray="5 4"/>
+<text x="40" y="646" fill="#79c0ff" font-size="12" font-weight="700" letter-spacing="0.06em">WORTH A LOOK<tspan dx="8" fill="#6e7681" font-weight="400" letter-spacing="0">advice, not certain</tspan></text>
+<text x="40" y="670" fill="#8b949e" font-size="12" font-weight="700">WR</text>
+<text x="80" y="670" fill="#adbac7" font-size="13">Jory Penhall is Questionable, about 75% to play. Fallback: Ty Bramwell (12.7). Decide by Sun 17 Nov 18:00 UTC.</text>
+<text x="40" y="694" fill="#8b949e" font-size="12" font-weight="700">WR</text>
+<text x="80" y="694" fill="#adbac7" font-size="13">Consider Ty Bramwell over Ellis Brandt: 12.7 vs 9.3 expected.</text>
+</svg>

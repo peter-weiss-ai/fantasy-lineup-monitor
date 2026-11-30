@@ -4,7 +4,7 @@ A certainty-first lineup advisor for Sleeper fantasy football leagues: it says "
 
 [![tests](https://github.com/peter-weiss-ai/fantasy-lineup-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/peter-weiss-ai/fantasy-lineup-monitor/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.9 to 3.13](https://img.shields.io/badge/python-3.9%20to%203.13-blue.svg)
 
-![Report on the synthetic league, excerpt: four DO THIS moves forced by facts, a WORTH A LOOK game-time decision, and the lineup after the moves](docs/images/report.svg)
+![Week 12 lineup card from the report on the synthetic league: four swaps forced by facts (a bye, an Out, an empty slot and a kicker on bye, added after the claim), each showing the starter going out and the player coming in, and a quieter WORTH A LOOK box with the advice](docs/images/lineup.svg)
 
 **[See a lineup report and its alerts →](docs/DEMO.md)**
 

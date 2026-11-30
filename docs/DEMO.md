@@ -7,11 +7,17 @@ falls out of date.
 
 ## 1. The report
 
-![Report excerpt: DO THIS lists four moves forced by a bye, an Out, an empty slot and a kicker on bye; WORTH A LOOK holds a game-time decision; then the lineup after the moves](images/report.svg)
+![Lineup card for week 12: each slot after the moves, with the four forced swaps showing the starter going out (bye, Out, empty slot) and the player coming in, the kicker added after the claim, and the advice in a quieter WORTH A LOOK box](images/lineup.svg)
 
 DO THIS lists only the moves a fact forces: a bye, an official Out, an empty slot. Projections pick the replacement.
-Everything else is advice under WORTH A LOOK. The card is an excerpt: a line ending in "…" goes on, and the waiver
-targets are left out. The full report is in the [README](../README.md#quick-start).
+Everything else is advice under WORTH A LOOK.
+
+The same report as text:
+
+![Report excerpt: DO THIS lists four moves forced by a bye, an Out, an empty slot and a kicker on bye; WORTH A LOOK holds a game-time decision; then the lineup after the moves](images/report.svg)
+
+The text is an excerpt: a line ending in "…" goes on, and the waiver targets are left out. The full report is in
+the [README](../README.md#quick-start).
 
 ## 2. Check sends the alert once
 
