@@ -21,8 +21,8 @@ of them refer to real players.
 - **Symptom:** "start A over B" when A was already starting, and "start a running back at WR" when a
   receiver-eligible player was available for that slot. A later version matched newcomers to gaps by
   eligibility, which fixed those, but an alert could still say "Start a receiver" for a running back gap and
-  leave the reader to work out that the FLEX back moves over. With two gaps, the two sentences could even
-  contradict each other.
+  leave the reader to work out that the running back in FLEX moves over. With two gaps, the two sentences could
+  even contradict each other.
 - **Cause:** a slot-by-slot diff treated a harmless reshuffle between a running back slot and FLEX as a
   substitution. Filling the gaps one at a time with the best remaining player who fits could also give a
   multi-position player the wrong gap. Matching by eligibility rebuilt the pairing from scratch instead of

@@ -1,34 +1,39 @@
 # Fantasy lineup monitor
 
-A certainty-first lineup advisor for Sleeper fantasy football leagues: it says "do this" only when a fact forces a move, and explains everything else.
+A certainty-first lineup advisor for Sleeper fantasy football leagues: it says "do this" only when a fact forces a change to who starts this week, and explains everything else.
 
 [![tests](https://github.com/peter-weiss-ai/fantasy-lineup-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/peter-weiss-ai/fantasy-lineup-monitor/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.9 to 3.13](https://img.shields.io/badge/python-3.9%20to%203.13-blue.svg)
 
-![Week 12 lineup card from the report on the synthetic league: four swaps forced by facts (a bye, an Out, an empty slot and a kicker on bye, added after the claim), each showing the starter going out and the player coming in, and a quieter WORTH A LOOK box with the advice](docs/images/lineup.svg)
+![Week 12 lineup card from the report on the synthetic league: four swaps forced by facts (a running back on bye, a tight end ruled Out, an empty FLEX slot, and a kicker on bye replaced by a free agent added through a waiver claim), each showing who goes out, or the empty slot, and who comes in, plus a quieter WORTH A LOOK box with the advice](docs/images/lineup.svg)
 
 **[See a lineup report and its alerts →](docs/DEMO.md)**
 
-**Design principle.** A "do this" line can only come from a fact: a starter on bye, officially ruled out or not
-on a team, an empty slot, or a missing games file. Projections choose the replacement but never decide whether a
-move is needed. Everything else (game-time decisions, projection edges, waiver targets) is labeled advice and
-shown with the numbers behind it.
+**Design principle.** A "do this" line can only come from a fact: a starter on bye (his team has no game this
+week), officially ruled out or not on a team, an empty slot, or a missing games file. Projections (point
+forecasts for each player) choose the replacement but never decide whether a move is needed. Everything else (a
+starter who might not play, a bench player expected to outscore a starter, free agents worth adding) is labeled
+advice and shown with the numbers behind it.
 
 It reads only Sleeper's documented read-only endpoints and JSON files you supply. Not affiliated with or
 endorsed by Sleeper.
 
 ## What it does
 
-- Reads a league from Sleeper's documented read-only API (league, rosters, users, players, NFL state, trending
-  adds), or from a folder of JSON files in the same shapes.
-- Takes this week's projections, games (kickoffs, byes, totals and spreads) and recent usage as JSON input files,
-  so no data source is scraped. The formats are in [docs/INPUTS.md](docs/INPUTS.md).
-- Picks the lineup with an exact assignment over slot eligibility, never starting a player who is on bye, ruled
-  out, without a team or on the reserve or taxi list, and never moving a player whose game has kicked off.
+- Reads a league from Sleeper's documented read-only API (league, rosters, users, players, the current NFL week,
+  the players most added across Sleeper), or from a folder of JSON files in the same shapes.
+- Takes this week's projections, games (kickoffs, byes, and the betting totals and spreads) and recent usage
+  (snap share and touches) as JSON input files, so no data source is scraped. The formats are in
+  [docs/INPUTS.md](docs/INPUTS.md).
+- Picks the lineup with an exact assignment of players to the slots each can fill (FLEX takes a running back,
+  receiver or tight end), never starting a player who is on bye, ruled out, without a team or on the reserve or
+  taxi list, and never moving a player whose game has kicked off (Sleeper locks him for the week).
 - When nobody on the roster can fill a slot, picks the most-added free agent whose game starts after the next
-  waiver run (or, if no trending player qualifies, the eligible free agent with the most expected points), with
-  a rough bid range and a drop if the roster is full.
-- Gives advice separately: a fallback and a decide-by time for game-time decisions, projection edges above a
-  threshold, and free agents ranked by the points they would add to the lineup after the claims above.
+  waiver run, when the league processes claims (requests to add a free agent). If none of the most-added players
+  qualifies, it takes the eligible free agent with the most expected points. It suggests a rough bid range out of
+  the team's season budget for claims, and a player to drop if the roster is full.
+- Gives advice separately: a fallback and a decide-by time for a starter who might not play, a bench player
+  expected to outscore a starter by at least a set margin, and free agents ranked by the points they would add
+  to the lineup after the claims above.
 - `check` sends only the "do this" actions it has not already sent this week (to standard output, or email over
   SMTP), prints nothing when nothing is new, and writes data warnings to standard error. It never changes a
   lineup or places a claim.
@@ -134,10 +139,12 @@ flowchart LR
     CHK --> OUT["notify.py<br/>stdout or SMTP"]
 ```
 
-- **Expected points** blend recent form with the projection. The weight depends on the role trend from snap share
-  and touches (75% on the last two games when the role is rising, 75% on the projection when it is falling,
-  50/50 otherwise), then a play probability for injury tags (Questionable 0.75, Doubtful 0.25) and a damped
-  implied-team-total factor.
+- **Expected points** are the monitor's estimate of a player's score this week. They blend recent form with the
+  projection, weighted by the role trend from snap share (how often he is on the field) and touches (carries plus
+  passes thrown his way): 75% on the last two games when the role is rising, 75% on the projection when it is
+  falling, 50/50 otherwise. The blend is then multiplied by a play probability for injury tags (Questionable 0.75,
+  Doubtful 0.25) and by a matchup factor from implied team totals (the points the betting total and spread imply
+  each team will score), damped with a square root so it only nudges the estimate.
 - **Certain moves** come from the lineup that keeps every healthy starter and fills only the slots facts have
   opened, with an emergency claim for a slot nobody on the roster can play. When a starter has to change slots
   to make room, the decision names each move. **Advice** compares that lineup, claims included, with the
@@ -164,8 +171,9 @@ flowchart LR
 - **Dedupe on identity, deliver at least once.** Keys are built from action type, slot and player ids, so numbers
   in a message never cause a re-alert; a different recommended player does. State is saved only after a
   successful send, so a crash between sending and saving can repeat one alert.
-- **Hand-set weights, named as such.** The blend weights, play probabilities, 15-point snap threshold and damping
-  are heuristics that have not been fitted or backtested. They only rank options; they cannot trigger an alert.
+- **Hand-set weights, named as such.** The blend weights, play probabilities, 15-percentage-point snap-share
+  threshold and damping are heuristics that have not been fitted or backtested. They only rank options; they
+  cannot trigger an alert.
 
 ## How I know it works
 
@@ -189,9 +197,9 @@ flowchart LR
   bad state paths end in a one-line error instead of a traceback. A starters list that names someone off the
   roster or one player twice becomes a data note, checked by a seeded 150-run property test.
 - Measured: on 1,000 seeded random rosters (7 slots including FLEX and SUPER_FLEX, 2 to 9 players, some ruled
-  out), the optimizer's slots filled and total points match brute-force enumeration in every case. Reproduce
-  with `python3 -m unittest discover -s tests -p test_lineup.py -v` (the test is
-  `test_matches_brute_force_on_random_rosters`).
+  out), the optimizer's slots filled and total points match brute-force enumeration (trying every possible
+  lineup) in every case. Reproduce with `python3 -m unittest discover -s tests -p test_lineup.py -v` (the test
+  is `test_matches_brute_force_on_random_rosters`).
 - The demo images in `docs/images/` are drawn from the real output on the synthetic league, and a test runs
   `python3 docs/make_demo_images.py --check` so they stay current.
 - What is not covered: the tests read files in Sleeper's response shapes, not a live league, and SMTP is tested
