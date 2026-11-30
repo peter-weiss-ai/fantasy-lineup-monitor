@@ -14,6 +14,9 @@ forecasts for each player) choose the replacement but never decide whether a mov
 starter who might not play, a bench player expected to outscore a starter, free agents worth adding) is labeled
 advice and shown with the numbers behind it.
 
+**Measured:** on 1,000 random rosters, the lineup optimizer filled the same slots for the same total points as an
+exhaustive search of every possible lineup, in every case ([details](#how-i-know-it-works)).
+
 It reads only Sleeper's documented read-only endpoints and JSON files you supply. Not affiliated with or
 endorsed by Sleeper.
 
@@ -27,21 +30,19 @@ endorsed by Sleeper.
 - Picks the lineup with an exact assignment of players to the slots each can fill (FLEX takes a running back,
   receiver or tight end), never starting a player who is on bye, ruled out, without a team or on the reserve or
   taxi list, and never moving a player whose game has kicked off (Sleeper locks him for the week).
-- When nobody on the roster can fill a slot, picks the most-added free agent whose game starts after the next
-  waiver run, when the league processes claims (requests to add a free agent). If none of the most-added players
-  qualifies, it takes the eligible free agent with the most expected points. It suggests a rough bid range out of
-  the team's season budget for claims, and a player to drop if the roster is full.
+- When nobody on the roster can fill a slot, picks a free agent whose game starts after the next waiver run (when
+  the league processes claims to add players), preferring the most-added, and suggests a rough bid and a player to
+  drop if the roster is full.
 - Gives advice separately: a fallback and a decide-by time for a starter who might not play, a bench player
   expected to outscore a starter by at least a set margin, and free agents ranked by the points they would add
   to the lineup after the claims above.
 - `check` sends only the "do this" actions it has not already sent this week (to standard output, or email over
-  SMTP), prints nothing when nothing is new, and writes data warnings to standard error. It never changes a
-  lineup or places a claim.
+  SMTP) and prints nothing when nothing is new. It never changes a lineup or places a claim.
 
 ## Quick start
 
-No install step and no dependencies beyond Python 3.9 or later. From the repository root, run the report on the
-bundled synthetic league (every player, team and manager in it is invented):
+Python 3.9 or later, nothing to install. Run the report on the bundled synthetic league (every player, team and
+manager in it is invented):
 
 ```
 python3 -m lineup_monitor report --fixture fixtures/league
@@ -112,13 +113,11 @@ Lineup: 4 new actions for week 12
 No new actions since the last check.
 ```
 
-To use your own league, copy `config.example.json` to `config.json` (git-ignored), set `league_id`, `owner`,
-your league's waiver schedule and the three input files, then run
-`python3 -m lineup_monitor report --config config.json`. Until `league_id` is set it stops with
-`error: league_id must be the number in your league's URL`. For scheduled use,
-`python3 -m lineup_monitor check --config config.json --lock-window-only` exits after reading the data unless
-one of your players' games kicks off within the next 90 minutes, which is when official inactive lists are
-usually out, or this week's games file is missing.
+To use your own league, copy `config.example.json` to `config.json` (git-ignored), set `league_id`, `owner`, your
+league's waiver schedule and the three input files, then run
+`python3 -m lineup_monitor report --config config.json`. For scheduled use, `check --lock-window-only` exits early
+unless one of your players' games kicks off within 90 minutes, when official inactive lists are usually out, or this
+week's games file is missing.
 
 ## How it works
 
@@ -142,9 +141,9 @@ flowchart LR
 - **Expected points** are the monitor's estimate of a player's score this week. They blend recent form with the
   projection, weighted by the role trend from snap share (how often he is on the field) and touches (carries plus
   passes thrown his way): 75% on the last two games when the role is rising, 75% on the projection when it is
-  falling, 50/50 otherwise. The blend is then multiplied by a play probability for injury tags (Questionable 0.75,
-  Doubtful 0.25) and by a matchup factor from implied team totals (the points the betting total and spread imply
-  each team will score), damped with a square root so it only nudges the estimate.
+  falling, 50/50 otherwise. The blend is multiplied by a play probability for injury tags (Questionable 0.75,
+  Doubtful 0.25) and a damped matchup factor from implied team totals (the points the betting lines imply each team
+  will score).
 - **Certain moves** come from the lineup that keeps every healthy starter and fills only the slots facts have
   opened, with an emergency claim for a slot nobody on the roster can play. When a starter has to change slots
   to make room, the decision names each move. **Advice** compares that lineup, claims included, with the
@@ -161,13 +160,12 @@ flowchart LR
   objective tiers (fill a slot, keep a healthy starter, then expected points). The cost is about 40 lines of
   algorithm that a greedy loop would not need.
 - **Swaps are a set difference, then a trace.** Moving a player from RB to FLEX is not a substitution, so only
-  players who enter or leave the lineup are reported. Each gap is traced back through the recommended lineup
-  to the newcomer who fills it (or the slot left open), and every move on the way is named, as in "Move A from
-  FLEX to RB and start B at FLEX". Every alert can then be followed without the lineup listing. The trade-off
-  is that the sentence follows the optimizer's arrangement exactly, so a chain of moves makes a long sentence.
-- **Inputs are files, not scrapers.** Only Sleeper's documented endpoints are called, with a timeout, one retry
-  and a once-a-day cache for the large player list. Projections, the schedule and totals come from files you
-  supply, which means producing three JSON files each week.
+  players who enter or leave the lineup are reported, and each gap is traced to the newcomer who fills it, naming
+  every move on the way ("Move A from FLEX to RB and start B at FLEX"). The trade-off is that a chain of moves makes
+  a long sentence.
+- **Inputs are files, not scrapers.** Only Sleeper's documented endpoints are called, with a timeout, one retry and
+  a once-a-day cache for the large player list. Projections, the schedule and totals come from files you supply, at
+  the cost of producing three JSON files each week.
 - **Dedupe on identity, deliver at least once.** Keys are built from action type, slot and player ids, so numbers
   in a message never cause a re-alert; a different recommended player does. State is saved only after a
   successful send, so a crash between sending and saving can repeat one alert.
@@ -177,49 +175,37 @@ flowchart LR
 
 ## How I know it works
 
-- 154 `unittest` tests: `python3 -m unittest discover -s tests -v`. They pass on Python 3.9 and 3.13
-  locally, and the CI workflow runs them on 3.10 and 3.13. No test touches the network. The workflow itself
-  runs with a read-only token and keeps no credentials after checkout; `tests/test_workflows.py` checks both.
-- One test per invariant: exactly one lineup entry per slot with `None` for an unfillable slot; a bye or ruled-out
-  player with a 99-point projection never beats a healthy option; case-insensitive status matching; multi-position
-  eligibility; ties fill the narrow slot and do not move a player for no gain; locked starters pinned and locked
-  bench players never chosen; reserve and taxi players never active; reshuffles not reported as swaps, and every
-  starter who changes slots named once, in a chain from a gap to its newcomer or to the slot left open (including
-  a seeded 500-roster property test); the `"0"` empty-slot marker; emergency-add skip rules, order and the
-  fallback when no trending player qualifies; a drop never decided by a starter's bye-week zero; waiver gains
-  measured after the claims; play-probability discounts; role trend steady, rising and not rising when touches
-  collapse; implied-total parsing, untrustworthy spreads and the defense factor; bid tiers; the next waiver run
-  from every weekday with an injected clock; lock-window boundaries; stable dedupe keys that change only with the
-  recommended player; a stale games file alerting once instead of going quiet.
+- 154 `unittest` tests: `python3 -m unittest discover -s tests -v`. They pass on Python 3.9 and 3.13 locally, and CI
+  runs them on 3.10 and 3.13 with a read-only token. No test touches the network.
+- One test per invariant, for example: a bye or ruled-out player with a 99-point projection never beats a healthy
+  option; locked starters stay put and locked bench players are never chosen; reserve and taxi players are never
+  active; reshuffles are not reported as swaps, and every starter who changes slots is named once (with a seeded
+  500-roster property test); waiver gains are measured after the claims; the next waiver run is right from every
+  weekday; dedupe keys change only with the recommended player; a stale games file alerts once instead of going
+  quiet.
 - The Sleeper parsers are tested against hand-written files in the documented response shapes, and the HTTP layer
-  against a fake opener (retry once, no retry on a client error, cache never stores an empty answer). Bad input
-  files (not UTF-8, `NaN`, `Infinity`, numbers too large to use, a number where a list of player ids belongs) and
-  bad state paths end in a one-line error instead of a traceback. A starters list that names someone off the
-  roster or one player twice becomes a data note, checked by a seeded 150-run property test.
-- Measured: on 1,000 seeded random rosters (7 slots including FLEX and SUPER_FLEX, 2 to 9 players, some ruled
-  out), the optimizer's slots filled and total points match brute-force enumeration (trying every possible
-  lineup) in every case. Reproduce with `python3 -m unittest discover -s tests -p test_lineup.py -v` (the test
-  is `test_matches_brute_force_on_random_rosters`).
+  against a fake opener. Bad input files and state paths end in a one-line error instead of a traceback.
+- Measured: on 1,000 seeded random rosters (7 slots including FLEX and SUPER_FLEX, 2 to 9 players, some ruled out),
+  the optimizer's slots filled and total points match brute-force enumeration (trying every possible lineup) in
+  every case. Reproduce with `python3 -m unittest discover -s tests -p test_lineup.py -v` (the test is
+  `test_matches_brute_force_on_random_rosters`).
 - The demo images in `docs/images/` are drawn from the real output on the synthetic league, and a test runs
   `python3 docs/make_demo_images.py --check` so they stay current.
-- What is not covered: the tests read files in Sleeper's response shapes, not a live league, and SMTP is tested
-  against a mock client, not a server.
+- Not covered: a live league (the tests read files in Sleeper's response shapes) and a real mail server (SMTP is
+  tested against a mock client).
 
 ## Limits
 
 - Advice only. Sleeper's API is read-only, so every move is still made by hand.
 - You supply projections, the schedule (kickoffs, byes, totals and spreads) and usage each week; none are bundled.
-- Emergency adds are timed against the next waiver run. Instant free-agent pickups are not modeled, so a slot
-  can be reported as unfillable when a free agent could in fact be added directly.
-- Bid ranges are rough tiers from platform-wide add counts and the budget left. They know nothing about how a
-  given league bids.
-- The weights and thresholds are heuristics that have not been validated against results (see above). Scoring
-  settings are not read; values come from the input files.
+- Emergency adds are timed against the next waiver run; instant free-agent pickups are not modeled.
+- Bid ranges are rough tiers from platform-wide add counts and the budget left, not from how a given league bids.
+- The weights and thresholds are hand-set and not validated against results. Scoring settings are not read; values
+  come from the input files.
 - Each action is sent once a week. If it is not acted on, there is no second reminder before kickoff.
-- It does not suggest reserve (IR) or taxi-squad moves; players on either list are simply never started.
-  Individual-defensive-player positions are handled only through slot eligibility.
-- Two `check` runs at the same time (for one league, or two leagues sharing a state file) are not locked
-  against each other, so overlapping schedules can send an alert twice.
+- It does not suggest reserve (IR) or taxi-squad moves; players on either list are never started.
+- Two `check` runs at the same time on one state file are not locked against each other, so overlapping schedules
+  can send an alert twice.
 
 ## Where to look first
 
