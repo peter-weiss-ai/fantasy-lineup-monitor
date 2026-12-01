@@ -103,7 +103,7 @@ def check_blocks(first):
 
 def terminal_svg(blocks, label, title=""):
     """A dark terminal card. Blocks are separated by a small gap; a block whose first line is red or blue (a report
-    section heading) gets a bar of that colour down its left edge."""
+    section heading) gets a bar of that color down its left edge."""
     for block in blocks:
         for text, _ in block:
             if len(text) > COLS:
@@ -143,7 +143,7 @@ def svg(width, height, body, label, family=MONO):
 
 APP_SANS = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
 FAINT, SOFT, RULE, MOVE_BG, BOX_EDGE = "#6e7681", "#adbac7", "#21262d", "#161b22", "#30363d"
-SLOT_COLOURS = {"QB": RED, "RB": "#56d364", "WR": BLUE, "TE": "#ffa657", "K": "#d2a8ff", "DEF": "#e3b341"}
+SLOT_COLORS = {"QB": RED, "RB": "#56d364", "WR": BLUE, "TE": "#ffa657", "K": "#d2a8ff", "DEF": "#e3b341"}
 TAGS = {"bye": "BYE", "out": "OUT", "no_team": "NO TEAM", "empty": "EMPTY"}
 CARD_W, EDGE, PILL_X, PILL_W, NAME_X, IN_INDENT = 920, 24, 40, 52, 112, 54
 POINTS_X = CARD_W - 44
@@ -174,14 +174,14 @@ def text_width(text, size, bold=False):
     return len(text) * size * (0.62 if bold else 0.56)
 
 
-def chip(x, cy, text, colour, width=None, size=12):
-    """A rounded tag: tinted fill, text in the same colour."""
+def chip(x, cy, text, color, width=None, size=12):
+    """A rounded tag: tinted fill, text in the same color."""
     w = width or round(text_width(text, size, bold=True) + 14)
     h = 22 if width else 20
     return ['<rect x="{}" y="{}" width="{}" height="{}" rx="{}" fill="{}" fill-opacity="0.16"/>'.format(
-                x, cy - h // 2, w, h, h // 2, colour),
+                x, cy - h // 2, w, h, h // 2, color),
             '<text x="{}" y="{}" fill="{}" font-size="{}" font-weight="700" text-anchor="middle">{}</text>'.format(
-                x + w / 2, cy + 4, colour, size, escape(text))]
+                x + w / 2, cy + 4, color, size, escape(text))]
 
 
 def player_text(x, y, player, ink, meta_ink, struck=False):
@@ -264,7 +264,7 @@ def lineup_svg():
         elif not previous_moved:
             body.append('<line x1="{0}" y1="{1}" x2="{2}" y2="{1}" stroke="{3}"/>'.format(
                 EDGE + 8, y, CARD_W - EDGE - 8, RULE))
-        body += chip(PILL_X, y + height // 2, slot, SLOT_COLOURS.get(slot, TERM_DIM), width=PILL_W)
+        body += chip(PILL_X, y + height // 2, slot, SLOT_COLORS.get(slot, TERM_DIM), width=PILL_W)
         if d:
             top, low = y + 28, y + 52
             gone = players.get(d.player_out or "")
