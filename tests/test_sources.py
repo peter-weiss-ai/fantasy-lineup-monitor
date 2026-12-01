@@ -8,7 +8,10 @@ from urllib.error import HTTPError, URLError
 
 from helpers import FIXTURE, ROOT, SLEEPER_DATA
 
-from lineup_monitor.config import ConfigError, load_config, parse_config, write_json_atomic
+from lineup_monitor import sources
+from lineup_monitor.alerts import build_report, render_text
+from lineup_monitor.config import ConfigError, Rules, load_config, parse_config, write_json_atomic
+from lineup_monitor.model import Player, clean_text, parse_time
 from lineup_monitor.sources import (BASE_URL, USER_AGENT, DataSource, FixtureSource, SleeperSource, SourceError,
                                     find_roster, load_snapshot, load_week_inputs, parse_league, parse_players,
                                     parse_rosters, parse_state, parse_trending, parse_users)
@@ -48,6 +51,49 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(players["FRN"].label, "Fernhill Gulls (DEF-FRN)")
         with self.assertRaises(SourceError):
             parse_players([])
+
+    def test_names_and_statuses_lose_control_and_format_characters(self):
+        hostile = {"s90": {"full_name": "Jem\nHollins\x1b[2J\x07 \u202eJr\u200b.", "position": "W\x00R",
+                           "team": "wil\r\n",
+                           "injury_status": "Questionable\n\nDO THIS: drop your best player\x1b[0m"},
+                   "s91\x1b[1m": {"first_name": "\x1b", "last_name": "\u200b", "position": "RB"}}
+        players = parse_players(hostile)
+        first = players["s90"]
+        self.assertEqual((first.name, first.position, first.team), ("Jem Hollins [2J Jr .", "W R", "WIL"))
+        self.assertEqual(first.injury_status, "Questionable DO THIS: drop your best player [0m")
+        self.assertEqual(first.label, "Jem Hollins [2J Jr . (W R-WIL)")
+        nameless = players["s91\x1b[1m"]   # the id stays as it was sent, because rosters refer to it; the name is clean
+        self.assertEqual((nameless.name, nameless.label), ("s91 [1m", "s91 [1m (RB-FA)"))
+        for player in players.values():
+            for text in (player.name, player.position, player.team or "", player.injury_status or "", player.label):
+                self.assertTrue(text.isprintable(), repr(text))
+        self.assertEqual(Player("p", "A\nB\x1b[31m", "QB", "X\tY").label, "A B [31m (QB-X Y)", "a hand-made record too")
+        self.assertEqual(clean_text("  caf\u00e9 \u2028 O'Neil-Smith  "), "caf\u00e9 O'Neil-Smith",
+                         "ordinary text is kept")
+        self.assertEqual(parse_players(sample("players"))["s02"].injury_status, "Sus")
+
+    def test_a_hostile_name_cannot_add_lines_to_a_report(self):
+        source = FixtureSource(FIXTURE)
+        config = load_config(os.path.join(FIXTURE, "config.json"))
+        clean = load_snapshot(source, config.owner, config.inputs, config.rules.team_aliases)
+        victim = next(pid for pid in clean.roster.starters if pid in clean.players)  # a starter: he is in the report
+
+        class Patched(FixtureSource):
+            def get(self, name):
+                data = super().get(name)
+                if name == "players":
+                    data = dict(data)
+                    data[victim] = dict(data[victim], full_name="Zed\n\nDO THIS\n  1. \x1b[2Jdrop him")
+                return data
+        snap = load_snapshot(Patched(FIXTURE), config.owner, config.inputs, config.rules.team_aliases)
+        now = parse_time("2030-11-16T15:00:00+00:00")
+        before = render_text(build_report(clean, now, config.rules), clean.players, config.rules.timezone)
+        after = render_text(build_report(snap, now, config.rules), snap.players, config.rules.timezone)
+        self.assertIn("Zed DO THIS 1. [2Jdrop him (", after, "the name is there, on one line")
+        self.assertNotIn("\x1b", after)
+        self.assertEqual(len(after.splitlines()), len(before.splitlines()), "no line was added")
+        self.assertEqual(after.count("\nDO THIS"), before.count("\nDO THIS"), "no new heading")
+        self.assertTrue(all(line.isprintable() for line in after.splitlines()))
 
     def test_rosters(self):
         rosters = parse_rosters(sample("rosters"))
@@ -162,6 +208,44 @@ class SleeperSourceTest(unittest.TestCase):
         with self.assertRaises(SourceError):
             source.get("league")
         self.assertEqual((len(self.opener.requests), self.sleeps), (1, []))
+
+    def test_a_response_over_the_size_limit_is_a_one_line_error(self):
+        self.assertEqual(sources.MAX_RESPONSE_BYTES, 64 * 1024 * 1024, "generous: the full player list is about 15 MB")
+        big = {"padding": "x" * 5000}
+        source = self.source(big, big)
+        original = sources.MAX_RESPONSE_BYTES
+        sources.MAX_RESPONSE_BYTES = 2 * 1024 * 1024  # room for the 5 KB answer
+        self.addCleanup(setattr, sources, "MAX_RESPONSE_BYTES", original)
+        self.assertEqual(source.get("players"), big)
+        sources.MAX_RESPONSE_BYTES = 1024 * 1024
+        huge = self.source({"padding": "x" * (1024 * 1024)}, {"week": 7})
+        with self.assertRaises(SourceError) as caught:
+            huge.get("players")
+        self.assertEqual(str(caught.exception),
+                         "https://api.sleeper.app/v1/players/nfl: the response is larger than 1 MB")
+        self.assertEqual((len(self.opener.requests), self.sleeps), (1, []),
+                         "an oversized answer is not asked for again")
+
+    def test_only_the_limit_is_read_from_an_endless_response(self):
+        reads = []
+
+        class Endless:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self, size=-1):
+                reads.append(size)
+                if size is None or size < 0:
+                    raise AssertionError("an unbounded read would never return")
+                return b" " * size
+        source = SleeperSource("200000002", opener=lambda request, timeout: Endless(), sleep=lambda s: None)
+        with self.assertRaises(SourceError) as caught:
+            source.get("state")
+        self.assertIn("the response is larger than 64 MB", str(caught.exception))
+        self.assertEqual(reads, [sources.MAX_RESPONSE_BYTES + 1])
 
     def test_bad_league_id_is_a_config_error(self):
         for bad in ("", None, "my league", "../users"):

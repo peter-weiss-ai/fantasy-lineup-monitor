@@ -163,9 +163,10 @@ flowchart LR
   players who enter or leave the lineup are reported, and each gap is traced to the newcomer who fills it, naming
   every move on the way ("Move A from FLEX to RB and start B at FLEX"). The trade-off is that a chain of moves makes
   a long sentence.
-- **Inputs are files, not scrapers.** Only Sleeper's documented endpoints are called, with a timeout, one retry and
-  a once-a-day cache for the large player list. Projections, the schedule and totals come from files you supply, at
-  the cost of producing three JSON files each week.
+- **Inputs are files, not scrapers.** Only Sleeper's documented endpoints are called, with a timeout, a 64 MB
+  limit on each answer, one retry and a once-a-day cache for the large player list. Player names and statuses are
+  cleaned of control and format characters before they reach a report or an alert. Projections, the schedule and
+  totals come from files you supply, at the cost of producing three JSON files each week.
 - **Dedupe on identity, deliver at least once.** Keys are built from action type, slot and player ids, so numbers
   in a message never cause a re-alert; a different recommended player does. State is saved only after a
   successful send, so a crash between sending and saving can repeat one alert.
@@ -175,7 +176,7 @@ flowchart LR
 
 ## How I know it works
 
-- 154 `unittest` tests: `python3 -m unittest discover -s tests -v`. They pass on Python 3.9 and 3.13 locally, and CI
+- 158 `unittest` tests: `python3 -m unittest discover -s tests -v`. They pass on Python 3.9 and 3.13 locally, and CI
   runs them on 3.10 and 3.13 with a read-only token. No test touches the network.
 - One test per invariant, for example: a bye or ruled-out player with a 99-point projection never beats a healthy
   option; locked starters stay put and locked bench players are never chosen; reserve and taxi players are never
@@ -184,7 +185,9 @@ flowchart LR
   weekday; dedupe keys change only with the recommended player; a stale games file alerts once instead of going
   quiet.
 - The Sleeper parsers are tested against hand-written files in the documented response shapes, and the HTTP layer
-  against a fake opener. Bad input files and state paths end in a one-line error instead of a traceback.
+  against a fake opener, including an answer over the size limit. A name or status that carries escape sequences
+  or line breaks reaches the report as one plain line. Bad input files and state paths end in a one-line error
+  instead of a traceback.
 - Measured: on 1,000 seeded random rosters (7 slots including FLEX and SUPER_FLEX, 2 to 9 players, some ruled out),
   the optimizer's slots filled and total points match brute-force enumeration (trying every possible lineup) in
   every case. Reproduce with `python3 -m unittest discover -s tests -p test_lineup.py -v` (the test is

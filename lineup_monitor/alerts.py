@@ -15,7 +15,7 @@ from typing import Any, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tupl
 
 from .config import Rules
 from .lineup import best_lineup, kickoffs, lineup_changes, locked_teams, normalize_starters, unavailable_reason
-from .model import Player, Snapshot, play_probability
+from .model import Player, Snapshot, clean_text, play_probability
 from .value import Estimate, expected_points
 from .waivers import drop_candidates, next_waiver_run, pick_emergency_add, rank_free_agents, suggest_bid
 
@@ -78,7 +78,7 @@ def checked_snapshot(snap: Snapshot) -> Snapshot:
     cleaned: List[Optional[str]] = []
     notes: List[str] = []
     for slot, pid, raw in zip(snap.slots, normalize_starters(snap.roster.starters, count), given):
-        who = snap.players[raw].label if raw in snap.players else raw
+        who = snap.players[raw].label if raw in snap.players else clean_text(raw or "")
         if pid is None and raw and raw in cleaned:
             notes.append(f"the starters list names {who} twice; his second slot ({slot}) is treated as empty")
         elif pid is not None and pid not in active:
@@ -262,7 +262,7 @@ def _sentence(parts: Sequence[str]) -> str:
 
 def describe(d: Decision, players: Mapping[str, Player], est: Mapping[str, Estimate], tz: tzinfo) -> str:
     def name(pid: Optional[str]) -> str:
-        return players[pid].label if pid in players else str(pid)
+        return players[pid].label if pid in players else clean_text(pid)  # an id the player list does not know
 
     def shifts(moves: Sequence[Tuple[str, str, str]]) -> List[str]:
         return [f"move {name(pid)} from {old} to {new}" for pid, old, new in moves]
@@ -322,7 +322,7 @@ def describe(d: Decision, players: Mapping[str, Player], est: Mapping[str, Estim
             room = f" (he would play {moves[-1][1]}, with {_series(moving)})"
         return (f"{d.slot}: consider {name(d.player_in)} over {name(d.player_out)}{room}, "
                 f"{points(d.player_in)} vs {points(d.player_out)} expected. "
-                + " ".join(f"{players[p].name if p in players else p}: {why(p)}."
+                + " ".join(f"{players[p].name if p in players else clean_text(p)}: {why(p)}."
                            for p in (d.player_in, d.player_out)))
     return (f"{name(d.player_in)}: adds {d.facts['gain']:.1f} points to this week's best lineup. "
             f"Why: {why(d.player_in)}. " + _bid(d.facts, tz))
@@ -351,7 +351,7 @@ def render_text(report: Report, players: Mapping[str, Player], tz: tzinfo) -> st
             out.append(f"  {slot:<5} (empty)")
             continue
         value = report.estimates[pid].value if pid in report.estimates else None
-        label = players[pid].label if pid in players else pid
+        label = players[pid].label if pid in players else clean_text(pid)
         shown = "" if value is None else f"{value:5.1f}"
         flag = "  locked" if pid in players and players[pid].team in report.locked else ""
         if pid in report.pending:

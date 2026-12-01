@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import FrozenSet, Mapping, Optional, Tuple
@@ -57,6 +58,18 @@ def finite_number(value: object) -> Optional[float]:
     return number if math.isfinite(number) else None
 
 
+def clean_text(value: object) -> str:
+    """Text from a data feed as one plain line.
+
+    Control and format characters (escape sequences, line breaks, zero-width
+    and direction marks) become spaces, and runs of spaces collapse. Player
+    names and statuses go through here before a label is built, so a feed
+    cannot add lines to a report or an alert, or recolor a terminal.
+    """
+    text = "".join(" " if unicodedata.category(ch) in ("Cc", "Cf", "Cs", "Zl", "Zp") else ch for ch in str(value))
+    return " ".join(text.split())
+
+
 def normalize_team(code: object, aliases: Optional[Mapping[str, str]] = None) -> str:
     """Upper-case team code, with feed-specific spellings mapped to one canonical form."""
     text = str(code or "").strip().upper()
@@ -96,7 +109,8 @@ class Player:
 
     @property
     def label(self) -> str:
-        return f"{self.name} ({self.position}-{self.team or 'FA'})"
+        """The player as reports and alerts name him, as one plain line whatever the record holds."""
+        return clean_text(f"{self.name} ({self.position}-{self.team or 'FA'})")
 
     @property
     def is_backup(self) -> bool:

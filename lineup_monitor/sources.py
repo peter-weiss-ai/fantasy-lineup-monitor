@@ -18,7 +18,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .config import ConfigError, read_json, write_json_atomic
-from .model import Game, Player, Roster, Snapshot, WeekUsage, finite_number, normalize_team, parse_time
+from .model import Game, Player, Roster, Snapshot, WeekUsage, clean_text, finite_number, normalize_team, parse_time
 from .value import parse_implied_totals
 
 BASE_URL = "https://api.sleeper.app/v1"
@@ -27,6 +27,7 @@ REQUIRED = ("state", "league", "rosters", "players")
 OPTIONAL = ("users", "trending")      # a failure here degrades the report instead of stopping it
 NOT_STARTING = frozenset({"BN", "IR", "TAXI"})
 PLAYERS_MAX_AGE = 24 * 3600           # Sleeper asks clients to fetch the full player list at most daily
+MAX_RESPONSE_BYTES = 64 * 1024 * 1024  # the full player list is the largest answer, around 15 MB; more is refused
 
 
 class SourceError(RuntimeError):
@@ -56,7 +57,7 @@ class FixtureSource(DataSource):
 
 
 class SleeperSource(DataSource):
-    """Sleeper's public, documented read-only v1 endpoints, with a timeout and one retry per request."""
+    """Sleeper's public, documented read-only v1 endpoints, with a timeout, a size limit and one retry each."""
 
     def __init__(self, league_id: str, cache_dir: Optional[str] = None, timeout: float = 15.0,
                  opener: Callable[..., Any] = urlopen, sleep: Callable[[float], None] = time.sleep,
@@ -96,7 +97,11 @@ class SleeperSource(DataSource):
             try:
                 request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
                 with self.opener(request, timeout=self.timeout) as response:
-                    return json.loads(response.read().decode("utf-8"))
+                    body = response.read(MAX_RESPONSE_BYTES + 1)
+                if len(body) > MAX_RESPONSE_BYTES:  # not retried: a second copy would be no smaller
+                    problem = f"the response is larger than {MAX_RESPONSE_BYTES // (1024 * 1024)} MB"
+                    break
+                return json.loads(body.decode("utf-8"))
             except HTTPError as err:
                 problem = f"HTTP {err.code}"
                 if err.code < 500 and err.code != 429:
@@ -170,13 +175,15 @@ def parse_players(raw: Any) -> Dict[str, Player]:
     for pid, row in raw.items():
         if not isinstance(row, dict):
             continue
-        position = str(row.get("position") or "")
+        # The name, position, team and status are printed in every report and alert: cleaned to plain single
+        # lines here, where the records are built, so no label can carry control or format characters.
+        position = clean_text(row.get("position") or "")
         eligible = _positions(row.get("fantasy_positions"), position)
-        name = (row.get("full_name") or " ".join(str(row[k]) for k in ("first_name", "last_name")
-                                                 if row.get(k)) or str(pid))
-        status = row.get("injury_status")
-        players[str(pid)] = Player(str(pid), str(name), position, normalize_team(row.get("team")) or None,
-                                   eligible, str(status) if status else None,
+        name = clean_text(row.get("full_name") or " ".join(str(row[k]) for k in ("first_name", "last_name")
+                                                           if row.get(k))) or clean_text(pid)
+        status = clean_text(row.get("injury_status") or "")
+        players[str(pid)] = Player(str(pid), name, position, clean_text(normalize_team(row.get("team"))) or None,
+                                   eligible, status or None,
                                    _int(row.get("depth_chart_order")), _int(row.get("years_exp")))
     return players
 
