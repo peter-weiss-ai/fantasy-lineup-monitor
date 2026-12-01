@@ -1,8 +1,7 @@
 # Demo
 
 One week of a fantasy football league: the report on who should start, then the alert that goes out once and stays
-quiet on the next runs. It all runs on the synthetic league in `fixtures/league/`, where every player, team and
-manager is invented and the clock is pinned to a Saturday. Each card is the monitor's real output, drawn by
+quiet on the next runs. It all runs on the sample league in `fixtures/league/`, with the clock pinned to a Saturday. Each card is the monitor's real output, drawn by
 [make_demo_images.py](make_demo_images.py), and a test fails if one falls out of date.
 
 ## 1. The report

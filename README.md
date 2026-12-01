@@ -17,15 +17,12 @@ advice and shown with the numbers behind it.
 **Measured:** on 1,000 random rosters, the lineup optimizer filled the same slots for the same total points as an
 exhaustive search of every possible lineup, in every case ([details](#how-i-know-it-works)).
 
-It reads only Sleeper's documented read-only endpoints and JSON files you supply. Not affiliated with or
-endorsed by Sleeper.
-
 ## What it does
 
 - Reads a league from Sleeper's documented read-only API (league, rosters, users, players, the current NFL week,
   the players most added across Sleeper), or from a folder of JSON files in the same shapes.
 - Takes this week's projections, games (kickoffs, byes, and the betting totals and spreads) and recent usage
-  (snap share and touches) as JSON input files, so no data source is scraped. The formats are in
+  (snap share and touches) as JSON input files. The formats are in
   [docs/INPUTS.md](docs/INPUTS.md).
 - Picks the lineup with an exact assignment of players to the slots each can fill (FLEX takes a running back,
   receiver or tight end), never starting a player who is on bye, ruled out, without a team or on the reserve or
@@ -41,8 +38,7 @@ endorsed by Sleeper.
 
 ## Quick start
 
-Python 3.9 or later, nothing to install. Run the report on the bundled synthetic league (every player, team and
-manager in it is invented):
+Python 3.9 or later, nothing to install. Run the report on the bundled sample league:
 
 ```
 python3 -m lineup_monitor report --fixture fixtures/league
@@ -163,7 +159,7 @@ flowchart LR
   players who enter or leave the lineup are reported, and each gap is traced to the newcomer who fills it, naming
   every move on the way ("Move A from FLEX to RB and start B at FLEX"). The trade-off is that a chain of moves makes
   a long sentence.
-- **Inputs are files, not scrapers.** Only Sleeper's documented endpoints are called, with a timeout, a 64 MB
+- **Inputs are files you supply.** Sleeper's API is called with a timeout, a 64 MB
   limit on each answer, one retry and a once-a-day cache for the large player list. Player names and statuses are
   cleaned of control and format characters before they reach a report or an alert. Projections, the schedule and
   totals come from files you supply, at the cost of producing three JSON files each week.
@@ -225,7 +221,7 @@ flowchart LR
 
 ## Credits
 
-Designed by me, built with Claude Code. The repository contains only synthetic example data.
+Designed by me, built with Claude Code.
 
 More projects: [github.com/peter-weiss-ai](https://github.com/peter-weiss-ai).
 
