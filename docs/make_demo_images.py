@@ -1,4 +1,4 @@
-"""Draw the demo images in docs/images/ from the monitor's own output on the synthetic league. Standard library only.
+"""Draw the demo images in docs/images/ from the monitor's own output on the sample league. Standard library only.
 
     python3 docs/make_demo_images.py           # rewrite the images
     python3 docs/make_demo_images.py --check   # exit 1 if any image is out of date
@@ -247,7 +247,7 @@ def lineup_svg():
                 PILL_X, TERM_INK, report.week),
             '<text x="{}" y="72" fill="{}" font-size="14">{} the facts force; advice kept separate</text>'.format(
                 PILL_X, TERM_DIM, "No moves" if not count else "{} move{}".format(count, "s" if count > 1 else "")),
-            '<text x="{}" y="46" fill="{}" font-size="13" text-anchor="end">lineup-monitor report, synthetic '
+            '<text x="{}" y="46" fill="{}" font-size="13" text-anchor="end">lineup-monitor report, sample '
             'league</text>'.format(CARD_W - 40, TERM_DIM),
             '<text x="{}" y="70" fill="{}" font-size="13" text-anchor="end">{}</text>'.format(
                 CARD_W - 40, FAINT, escape(when(report.now))),
@@ -325,7 +325,7 @@ def lineup_svg():
         swaps.append("{} {} {}".format(d.slot, players[d.player_in].name,
                                        "into the empty slot" if gone is None else "in for {} ({})".format(
                                            gone, TAGS[d.reason].lower())))
-    label = ("Week {} lineup card from the report on the synthetic league. Moves the facts force: {}. Worth a "
+    label = ("Week {} lineup card from the report on the sample league. Moves the facts force: {}. Worth a "
              "look, as advice: {}".format(report.week, "; ".join(swaps), " ".join(t for _, t in lines)))
     return svg(CARD_W, top + box_h + 24, body, label, family=APP_SANS)
 
@@ -333,7 +333,7 @@ def lineup_svg():
 IMAGES = {
     "lineup.svg": lineup_svg,
     "report.svg": lambda: terminal_svg(
-        report_blocks(), "Excerpt of the report on the synthetic league: four DO THIS moves forced by facts, the "
+        report_blocks(), "Excerpt of the report on the sample league: four DO THIS moves forced by facts, the "
         "first WORTH A LOOK item, and the lineup after the moves", "excerpt of the real output"),
     "check-first.svg": lambda: terminal_svg(
         check_blocks(first=True), "The first check sends the four DO THIS actions once"),

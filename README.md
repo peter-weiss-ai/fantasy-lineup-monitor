@@ -4,7 +4,7 @@ A certainty-first lineup advisor for Sleeper fantasy football leagues: it says "
 
 [![tests](https://github.com/peter-weiss-ai/fantasy-lineup-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/peter-weiss-ai/fantasy-lineup-monitor/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.9 to 3.13](https://img.shields.io/badge/python-3.9%20to%203.13-blue.svg)
 
-![Week 12 lineup card from the report on the synthetic league: four swaps forced by facts (a running back on bye, a tight end ruled Out, an empty FLEX slot, and a kicker on bye replaced by a free agent added through a waiver claim), each showing who goes out, or the empty slot, and who comes in, plus a quieter WORTH A LOOK box with the advice](docs/images/lineup.svg)
+![Week 12 lineup card from the report on the sample league: four swaps forced by facts (a running back on bye, a tight end ruled Out, an empty FLEX slot, and a kicker on bye replaced by a free agent added through a waiver claim), each showing who goes out, or the empty slot, and who comes in, plus a quieter WORTH A LOOK box with the advice](docs/images/lineup.svg)
 
 **[See a lineup report and its alerts →](docs/DEMO.md)**
 
@@ -188,7 +188,7 @@ flowchart LR
   the optimizer's slots filled and total points match brute-force enumeration (trying every possible lineup) in
   every case. Reproduce with `python3 -m unittest discover -s tests -p test_lineup.py -v` (the test is
   `test_matches_brute_force_on_random_rosters`).
-- The demo images in `docs/images/` are drawn from the real output on the synthetic league, and a test runs
+- The demo images in `docs/images/` are drawn from the real output on the sample league, and a test runs
   `python3 docs/make_demo_images.py --check` so they stay current.
 - Not covered: a live league (the tests read files in Sleeper's response shapes) and a real mail server (SMTP is
   tested against a mock client).
@@ -217,7 +217,7 @@ flowchart LR
   property test.
 - [docs/DECISIONS.md](docs/DECISIONS.md): six lessons in symptom, cause, fix and lesson form, each tied to a
   test.
-- [fixtures/league/](fixtures/league/): the synthetic league behind the demo, in Sleeper's response shapes.
+- [fixtures/league/](fixtures/league/): the sample league behind the demo, in Sleeper's response shapes.
 
 ## Credits
 
